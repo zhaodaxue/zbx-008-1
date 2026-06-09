@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>线香切段长度逐刀自检</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>线香切段长度逐刀自检</h1>
+      <p class="subtitle">手工制香坊 · 品质管控</p>
+    </header>
+
+    <main class="main">
+      <section class="stats-panel">
+        <div class="stat-card streak-card">
+          <div class="stat-label">当前连续合格</div>
+          <div class="stat-value" id="currentStreak">0</div>
+          <div class="stat-unit">刀</div>
+        </div>
+        <div class="stat-card waste-card">
+          <div class="stat-label">累计 Waste</div>
+          <div class="stat-value" id="wasteCount">0</div>
+          <div class="stat-unit">刀</div>
+        </div>
+        <div class="stat-card record-card">
+          <div class="stat-label">个人最少 Waste</div>
+          <div class="stat-value" id="bestRecord">-</div>
+          <div class="stat-unit">刀</div>
+        </div>
+        <div class="stat-card progress-card">
+          <div class="stat-label">当前进度</div>
+          <div class="stat-value"><span id="currentCut">0</span>/<span id="totalCuts">12</span></div>
+          <div class="stat-unit">刀</div>
+        </div>
+      </section>
+
+      <section class="spec-panel">
+        <h2 class="panel-title">当前规格</h2>
+        <div class="spec-name" id="specName">加载中...</div>
+        <div class="spec-info">
+          <span>判定规则：</span>
+          <span class="tag tag-aligned">≤1.5mm Aligned</span>
+          <span class="tag tag-skew">≤3mm Skew</span>
+          <span class="tag tag-waste">>3mm Waste</span>
+        </div>
+      </section>
+
+      <section class="cuts-panel">
+        <h2 class="panel-title">各刀状态</h2>
+        <div class="cuts-grid" id="cutsGrid"></div>
+      </section>
+
+      <section class="input-panel">
+        <h2 class="panel-title" id="inputTitle">第 1 刀 · 录入实测长度</h2>
+        <div class="spec-target" id="specTarget">目标长度：- mm（允许误差：±- mm）</div>
+        <div class="input-row">
+          <input 
+            type="number" 
+            id="lengthInput" 
+            class="length-input"
+            placeholder="输入实测长度 (mm)"
+            step="0.1"
+            min="0"
+            max="500"
+            autocomplete="off"
+          >
+          <button class="btn btn-primary" id="submitBtn">确认录入</button>
+        </div>
+        <div class="error-message" id="errorMessage"></div>
+        <div class="control-buttons">
+          <button class="btn btn-secondary" id="undoBtn" disabled>回退上一刀</button>
+          <button class="btn btn-danger" id="resetBtn">重置</button>
+        </div>
+      </section>
+
+      <section class="history-panel" id="historyPanel" style="display: none;">
+        <h2 class="panel-title">判定历史</h2>
+        <div class="history-list" id="historyList"></div>
+      </section>
+
+      <section class="complete-panel" id="completePanel" style="display: none;">
+        <div class="complete-content">
+          <h2>🎉 全部 12 刀已完成！</h2>
+          <div class="complete-stats">
+            <div>累计 Waste：<strong id="finalWaste">0</strong> 刀</div>
+            <div id="newRecordBadge" class="new-record" style="display: none;">🏆 新纪录！</div>
+          </div>
+          <button class="btn btn-primary" id="restartBtn">开始新一轮</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>连续 2 刀 Waste 需从上一合格刀重计 · 数据本地保存</p>
+    </footer>
+  </div>
+
+  <script src="app.js?v=2"></script>
+</body>
+</html>
