@@ -16,7 +16,8 @@ let state = {
   streak: 0,
   wasteCount: 0,
   lastValidIndex: -1,
-  consecutiveWaste: 0
+  consecutiveWaste: 0,
+  bestRecordSaved: false
 };
 
 async function loadSpec() {
@@ -83,8 +84,7 @@ function handleConsecutiveWaste(currentCutIndex) {
         state.cuts[i].discarded = true;
       }
     }
-    state.streak = 0;
-    state.consecutiveWaste = 0;
+    recalculateState();
     state.currentIndex = state.lastValidIndex + 1;
     return true;
   }
@@ -183,7 +183,8 @@ function resetAll() {
     streak: 0,
     wasteCount: 0,
     lastValidIndex: -1,
-    consecutiveWaste: 0
+    consecutiveWaste: 0,
+    bestRecordSaved: false
   };
   saveState();
 }
@@ -348,12 +349,21 @@ function renderCompletePanel() {
 
   completePanel.style.display = 'block';
   
+  const completeTitle = document.getElementById('completeTitle');
   const finalWaste = document.getElementById('finalWaste');
   const newRecordBadge = document.getElementById('newRecordBadge');
   
+  if (completeTitle && spec && spec.cuts) {
+    completeTitle.textContent = `🎉 全部 ${spec.cuts.length} 刀已完成！`;
+  }
   if (finalWaste) finalWaste.textContent = state.wasteCount;
 
-  const isNewRecord = saveBestRecord(state.wasteCount);
+  let isNewRecord = false;
+  if (!state.bestRecordSaved) {
+    isNewRecord = saveBestRecord(state.wasteCount);
+    state.bestRecordSaved = true;
+    saveState();
+  }
   if (newRecordBadge) newRecordBadge.style.display = isNewRecord ? 'inline-block' : 'none';
 }
 

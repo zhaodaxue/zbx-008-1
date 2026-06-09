@@ -1,6 +1,6 @@
 {
-  "name": "手工线香标准切段规格 · 12刀",
-  "description": "供学员练习使用的标准规格，包含12刀不同长度的切段目标",
+  "name": "手工线香标准切段规格 · 8刀",
+  "description": "供学员练习使用的标准规格，包含8刀不同长度的切段目标",
   "cuts": [
     {
       "target": 100.0,
@@ -32,22 +32,6 @@
     },
     {
       "target": 65.0,
-      "tolerance": 3.0
-    },
-    {
-      "target": 60.0,
-      "tolerance": 3.0
-    },
-    {
-      "target": 55.0,
-      "tolerance": 3.0
-    },
-    {
-      "target": 50.0,
-      "tolerance": 3.0
-    },
-    {
-      "target": 45.0,
       "tolerance": 3.0
     }
   ]
